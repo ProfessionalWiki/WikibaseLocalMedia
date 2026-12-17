@@ -79,6 +79,15 @@ Example: `https://commons.wikimedia.org/w/api.php`
 
 ## Release notes
 
+### Version 2.0.2
+
+Released on December 17, 2026
+
+* Added support for MediaWiki 1.47
+* Fixed file suggestions not showing when a search finds several files
+* Fixed the order of file suggestions in Chrome and Edge
+* Translation updates
+
 ### Version 2.0.1
 
 Released on June 12, 2026
