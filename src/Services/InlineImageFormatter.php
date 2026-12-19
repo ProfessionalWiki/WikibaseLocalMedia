@@ -106,7 +106,8 @@ class InlineImageFormatter implements ValueFormatter {
 
 	private function getThumbSize(): int {
 		if ( version_compare( MW_VERSION, '1.47', '<' ) ) {
-			return $this->parserOptions->getThumbSize();
+			// Saved preferences come back from the database as strings
+			return (int)$this->parserOptions->getThumbSize();
 		}
 
 		// ParserOptions::getThumbSize() is deprecated since MediaWiki 1.47 and returns this default
