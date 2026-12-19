@@ -79,6 +79,13 @@ Example: `https://commons.wikimedia.org/w/api.php`
 
 ## Release notes
 
+### Version 2.0.3
+
+Released on December 19, 2026
+
+* Fixed a deprecation warning on MediaWiki 1.47 and later
+* Fixed an error for users with a custom thumbnail size preference on MediaWiki 1.46 and older
+
 ### Version 2.0.2
 
 Released on December 17, 2026
