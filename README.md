@@ -83,8 +83,8 @@ Example: `https://commons.wikimedia.org/w/api.php`
 
 Released on December 19, 2026
 
-* Fixed deprecation warning of MediaWiki 1.47 and later
-* Fixed error for users with a custom thumbnail size preference on MediaWiki 1.46 and older
+* Fixed a deprecation warning on MediaWiki 1.47 and later
+* Fixed an error for users with a custom thumbnail size preference on MediaWiki 1.46 and older
 
 ### Version 2.0.2
 
