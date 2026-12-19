@@ -58,7 +58,8 @@ class InlineImageFormatterTest extends MediaWikiIntegrationTestCase {
 
 		$this->setDefaultThumbSize( 1 );
 		$parserOptions = ParserOptions::newFromAnon();
-		$parserOptions->setThumbSize( 2 );
+		// MediaWiki loads saved preferences from the database as strings
+		$parserOptions->setThumbSize( '2' );
 
 		$html = $this->formatMediaFile( $parserOptions );
 
