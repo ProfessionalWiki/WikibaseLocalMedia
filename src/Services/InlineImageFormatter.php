@@ -36,7 +36,7 @@ class InlineImageFormatter implements ValueFormatter {
 	private string $captionCssClass;
 
 	/**
-	 * @param ParserOptions $parserOptions Options for thumbnail size
+	 * @param ParserOptions $parserOptions Options for thumbnail size before MediaWiki 1.47
 	 * @param array $thumbLimits Mapping of thumb number to the limit like [ 0 => 120, 1 => 240, ...]
 	 * @param string $languageCode
 	 * @param ImageLinker $imageLinker
@@ -80,7 +80,7 @@ class InlineImageFormatter implements ValueFormatter {
 		}
 
 		$transformOptions = [
-			'width' => $this->getThumbWidth( $this->parserOptions->getThumbSize() ),
+			'width' => $this->getThumbWidth( $this->getThumbSize() ),
 			'height' => 1000
 		];
 
@@ -102,6 +102,16 @@ class InlineImageFormatter implements ValueFormatter {
 
 	private function getThumbWidth( int $thumbSize ): int {
 		return $this->thumbLimits[$thumbSize] ?? self::FALLBACK_THUMBNAIL_WIDTH;
+	}
+
+	private function getThumbSize(): int {
+		if ( version_compare( MW_VERSION, '1.47', '<' ) ) {
+			return $this->parserOptions->getThumbSize();
+		}
+
+		// ParserOptions::getThumbSize() is deprecated since MediaWiki 1.47 and returns this default
+		// @phpstan-ignore return.type (the thumbsize default is an int)
+		return MediaWikiServices::getInstance()->getUserOptionsLookup()->getDefaultOption( 'thumbsize' );
 	}
 
 	private function wrapThumb( Title $title, string $thumbHtml ): string {
